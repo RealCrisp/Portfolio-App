@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leo – Videograf aus Stuttgart</title>
+<meta name="claude:search" content="Portfolio-Webseite eines Videografen und AV-Media-Studenten aus Stuttgart. Man filtert Arbeiten wie Reels, Live-Events, Club-Aftermovies und Uni-Projekte und öffnet Details zu jedem Projekt. Dunkles Kino-Design mit Sucher-Rahmen und laufendem Timecode. Auch bekannt als Showreel-Seite oder Creative-Portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#141a24; --surface:#1d2533; --line:#33405a; --text:#eef1f6; --muted:#9aa6bd;
+  --amber:#ffb454; --teal:#35c2bd; --rec:#ff4d4d;
+  --head:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a24;--surface:#1d2533;--line:#33405a;--text:#eef1f6;--muted:#9aa6bd;--amber:#ffb454;--teal:#35c2bd;color-scheme:dark}}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef0f4;--surface:#fff;--line:#c9d0de;--text:#161c28;--muted:#56627a;--amber:#b86a00;--teal:#0f7d79;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#141a24;--surface:#1d2533;--line:#33405a;--text:#eef1f6;--muted:#9aa6bd;--amber:#ffb454;--teal:#35c2bd;color-scheme:dark}
+:root[data-theme="light"]{--bg:#eef0f4;--surface:#fff;--line:#c9d0de;--text:#161c28;--muted:#56627a;--amber:#b86a00;--teal:#0f7d79;color-scheme:light}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;gap:1rem}
+nav b{font:800 1.25rem var(--head)}
+nav div{display:flex;gap:1.25rem}
+nav a{text-decoration:none;color:var(--muted);font-weight:600}
+nav a:hover{color:var(--text)}
+
+/* Hero: Sucher */
+.hero{padding:2rem 0 4rem}
+.vf{position:relative;aspect-ratio:16/9;min-height:20rem;border-radius:.5rem;overflow:hidden;
+  background:radial-gradient(120% 90% at 20% 10%,color-mix(in srgb,var(--teal) 35%,transparent),transparent 60%),
+             radial-gradient(100% 90% at 90% 100%,color-mix(in srgb,var(--amber) 40%,transparent),transparent 60%),var(--surface);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(1.25rem,4vw,3rem)}
+.vf::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px);pointer-events:none}
+.corner{position:absolute;width:2.25rem;height:2.25rem;border:3px solid var(--text);opacity:.85}
+.c1{top:1rem;left:1rem;border-right:0;border-bottom:0}.c2{top:1rem;right:1rem;border-left:0;border-bottom:0}
+.c3{bottom:1rem;left:1rem;border-right:0;border-top:0}.c4{bottom:1rem;right:1rem;border-left:0;border-top:0}
+.hud{position:absolute;top:1.6rem;left:3.5rem;right:3.5rem;display:flex;justify-content:space-between;font:600 .95rem/1 var(--body);font-variant-numeric:tabular-nums}
+.rec{display:flex;align-items:center;gap:.5rem}
+.rec i{width:.7rem;height:.7rem;border-radius:50%;background:var(--rec);animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+h1{font:800 clamp(2.6rem,9vw,6rem)/.95 var(--head);margin:0;letter-spacing:-.03em;position:relative}
+.sub{position:relative;max-width:34rem;margin:1rem 0 0;font-size:1.15rem}
+
+section{padding:3rem 0}
+h2{font:800 clamp(1.8rem,5vw,2.75rem)/1.05 var(--head);letter-spacing:-.02em;margin:0 0 1.5rem}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.filters button{font:600 .95rem var(--body);padding:.55rem 1rem;border-radius:2rem;border:2px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#141a24}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1.25rem}
+.card{all:unset;box-sizing:border-box;display:block;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;overflow:hidden}
+.card:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--a),var(--b))}
+.thumb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px)}
+.play{position:absolute;left:50%;top:50%;width:3.2rem;height:3.2rem;margin:-1.6rem 0 0 -1.6rem;border-radius:50%;background:rgba(0,0,0,.55);z-index:1;transition:transform .15s}
+.play::before{content:"";position:absolute;left:1.2rem;top:.95rem;border-left:1.1rem solid #fff;border-top:.65rem solid transparent;border-bottom:.65rem solid transparent}
+.card:hover .play{transform:scale(1.12)}
+.len{position:absolute;right:.6rem;bottom:.6rem;z-index:1;background:rgba(0,0,0,.7);color:#fff;font:600 .8rem var(--body);padding:.15rem .45rem;border-radius:.25rem;font-variant-numeric:tabular-nums}
+.meta{padding:1rem 1.1rem 1.15rem}
+.meta h3{font:700 1.15rem/1.25 var(--head);margin:0 0 .25rem}
+.meta p{margin:0;color:var(--muted);font-size:.95rem}
+.empty{color:var(--muted)}
+
+.about{display:grid;gap:2rem;grid-template-columns:1fr}
+@media(min-width:48rem){.about{grid-template-columns:1.4fr 1fr}}
+.about p{margin:0 0 1rem;max-width:40rem}
+.skills{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.skills li{padding:.8rem 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem}
+.skills span{color:var(--muted)}
+.cta{display:inline-block;margin-top:.5rem;background:var(--amber);color:#141a24;font:700 1.1rem var(--head);padding:.9rem 1.6rem;border-radius:.4rem;text-decoration:none}
+.cta:hover{filter:brightness(1.08)}
+footer{padding:2rem 0 2.5rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+dialog{border:1px solid var(--line);border-radius:.6rem;background:var(--surface);color:var(--text);padding:0;width:min(40rem,calc(100% - 2rem));max-height:calc(100% - 2rem);overflow:auto}
+dialog::backdrop{background:rgba(5,8,14,.75)}
+dialog .thumb{border-radius:0}
+.dbody{padding:1.25rem 1.4rem 1.5rem}
+.dbody h3{font:800 1.6rem/1.15 var(--head);margin:0 0 .3rem}
+.tags{color:var(--muted);margin:0 0 1rem;font-size:.95rem}
+.close{position:absolute;top:.6rem;right:.6rem;z-index:2;width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:1.4rem;cursor:pointer}
+.watch{display:inline-block;margin-top:.5rem;padding:.7rem 1.2rem;border-radius:.4rem;background:var(--teal);color:#141a24;font-weight:700;text-decoration:none}
+.nolink{color:var(--muted);font-size:.9rem;margin-top:.75rem}
+@media(prefers-reduced-motion:reduce){.rec i{animation:none}html{scroll-behavior:auto}.play{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><b>Leo</b><div><a href="#arbeiten">Arbeiten</a><a href="#about">Über mich</a><a href="#kontakt">Kontakt</a></div></nav>
+
+  <header class="hero">
+    <div class="vf" role="img" aria-label="Kamerasucher mit Namen und Titel">
+      <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+      <div class="hud"><span class="rec"><i></i>REC</span><span id="tc">00:00:00:00</span></div>
+      <h1>Leo filmt.</h1>
+      <p class="sub">Videograf und AV-Media-Student aus Stuttgart. Reels, Live-Events und Club-Nächte, die man nicht verwackelt vergisst.</p>
+    </div>
+  </header>
+
+  <section id="arbeiten">
+    <h2>Arbeiten</h2>
+    <div class="filters" id="filters" role="group" aria-label="Nach Kategorie filtern"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="about">
+    <h2>Über mich</h2>
+    <div class="about">
+      <div>
+        <p>Ich studiere Audiovisuelle Medien an der HdM Stuttgart und drehe nebenbei für Kunden: Social-Media-Reels, Live-Events und Club-Reels. Schwerpunkt ist Kamera, Dreh und Postproduktion.</p>
+        <p>Ich liefere pünktlich, geschnitten und gegradet. Der Kaffee ist optional, aber nett.</p>
+      </div>
+      <ul class="skills">
+        <li>Kamera <span>Dreh, Licht, Bildgestaltung</span></li>
+        <li>Postproduktion <span>Schnitt, Color Grading</span></li>
+        <li>Formate <span>Reels, Live, Aftermovies</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <h2>Du hast ein Projekt?</h2>
+    <p>Schreib mir kurz, was gedreht werden soll und wann.</p>
+    <a class="cta" id="mail" href="mailto:deine@mail.de">Mail schreiben</a>
+  </section>
+
+  <footer>© <span id="yr"></span> Leo · Stuttgart</footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <button class="close" id="x" aria-label="Schließen">×</button>
+  <div class="thumb" id="dthumb"><span class="len" id="dlen"></span></div>
+  <div class="dbody">
+    <h3 id="dt"></h3>
+    <p class="tags" id="dtags"></p>
+    <p id="dd"></p>
+    <div id="dlink"></div>
+  </div>
+</dialog>
+
+<script>
+/* ===== HIER DEINE DATEN EINTRAGEN ===== */
+var EMAIL = "deine@mail.de";
+var CATS = {reels:"Reels", live:"Live-Events", club:"Club", uni:"Uni"};
+var COLORS = {reels:["#ff7a59","#7b3fe4"], live:["#35c2bd","#1b2f6b"], club:["#ff4fa3","#2a1450"], uni:["#ffb454","#2d4a3e"]};
+var PROJECTS = [
+  {t:"Reel Nr. 1", c:"reels", y:2026, len:"0:30", role:"Kamera, Schnitt", d:"Hier steht ein Satz, der erklärt, warum dieses Reel mehr als zwölf Views verdient.", url:""},
+  {t:"Live-Event Recap", c:"live", y:2026, len:"2:45", role:"Kamera", d:"Drei Stunden Event, zwei Minuten Highlights. Der Rest ist auf dem Boden des Schnittraums gelandet.", url:""},
+  {t:"Club Aftermovie", c:"club", y:2026, len:"1:10", role:"Kamera, Schnitt, Grading", d:"Schwarzer Raum, Nebel, Strobo. Der Autofokus hat geweint, ich nicht.", url:""},
+  {t:"Kurzfilm für die HdM", c:"uni", y:2025, len:"4:20", role:"Kamera, Postproduktion", d:"Uni-Projekt mit Konzept, Drehplan und mehr Kaffee als Budget.", url:""},
+  {t:"Brand Reel", c:"reels", y:2026, len:"0:20", role:"Dreh, Schnitt", d:"Zwanzig Sekunden, in denen ein Produkt besser aussieht als in echt.", url:""},
+  {t:"Festival Recap", c:"live", y:2025, len:"1:30", role:"Kamera", d:"Sonne, Bühne, Menschenmassen. Der Gimbal hat überlebt, ich knapp.", url:""}
+];
+/* ===================================== */
+
+var grid=document.getElementById("grid"), filt=document.getElementById("filters"), cur="all";
+document.getElementById("mail").href="mailto:"+EMAIL;
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+function mkBtn(key,label){
+  var b=document.createElement("button");b.textContent=label;b.setAttribute("aria-pressed",key===cur);
+  b.onclick=function(){cur=key;[].forEach.call(filt.children,function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");render()};
+  filt.appendChild(b);
+}
+mkBtn("all","Alle");Object.keys(CATS).forEach(function(k){mkBtn(k,CATS[k])});
+
+function grad(el,c){el.style.setProperty("--a",COLORS[c][0]);el.style.setProperty("--b",COLORS[c][1])}
+
+function render(){
+  grid.innerHTML="";
+  var list=PROJECTS.filter(function(p){return cur==="all"||p.c===cur});
+  if(!list.length){grid.innerHTML='<p class="empty">In dieser Kategorie ist noch nichts drin. Das ändert sich, sobald jemand filmt.</p>';return}
+  list.forEach(function(p){
+    var b=document.createElement("button");b.className="card";b.type="button";
+    b.innerHTML='<div class="thumb"><span class="play"></span><span class="len"></span></div><div class="meta"><h3></h3><p></p></div>';
+    grad(b.querySelector(".thumb"),p.c);
+    b.querySelector(".len").textContent=p.len;
+    b.querySelector("h3").textContent=p.t;
+    b.querySelector("p").textContent=CATS[p.c]+" · "+p.y;
+    b.onclick=function(){openP(p)};
+    grid.appendChild(b);
+  });
+}
+
+var dlg=document.getElementById("dlg");
+function openP(p){
+  grad(document.getElementById("dthumb"),p.c);
+  document.getElementById("dlen").textContent=p.len;
+  document.getElementById("dt").textContent=p.t;
+  document.getElementById("dtags").textContent=CATS[p.c]+" · "+p.y+" · "+p.role;
+  document.getElementById("dd").textContent=p.d;
+  var l=document.getElementById("dlink");l.innerHTML="";
+  if(p.url){var a=document.createElement("a");a.className="watch";a.href=p.url;a.target="_blank";a.rel="noopener";a.textContent="Video ansehen";l.appendChild(a)}
+  else{var n=document.createElement("p");n.className="nolink";n.textContent="Noch kein Video verlinkt. Trag die Adresse bei url ein.";l.appendChild(n)}
+  dlg.showModal();
+}
+document.getElementById("x").onclick=function(){dlg.close()};
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+
+/* Timecode, 25 fps */
+var tc=document.getElementById("tc"),t0=Date.now();
+function pad(n){return (n<10?"0":"")+n}
+function tick(){var f=Math.floor((Date.now()-t0)/40),fr=f%25,s=Math.floor(f/25),m=Math.floor(s/60),h=Math.floor(m/60);
+  tc.textContent=pad(h)+":"+pad(m%60)+":"+pad(s%60)+":"+pad(fr)}
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){setInterval(tick,40)}
+render();
+</script>
+</body>
+</html>
